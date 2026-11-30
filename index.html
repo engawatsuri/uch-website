@@ -112,7 +112,10 @@
         });
         console.log("after miniquad_add_plugin");
         alert(typeof miniquad_add_plugin);
+        alert(typeof wasm_memory.buffer);
         alert(typeof wasm_memory);
+        alert(typeof wasm.memory);
+        alert(typeof wasm_exports.memory);
         load("ultimate-chicken-horse.wasm");
     </script> <!-- Your compiled wasm file -->
 </body>
