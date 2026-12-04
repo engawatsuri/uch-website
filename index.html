@@ -37,32 +37,49 @@
             });
 
             conn.on("close", () => {
-                console.log("Disconnected");
+                console.log("conn disconnected");
             });
         }
 
         miniquad_add_plugin({
             register_plugin: function (importObject) {
                 importObject.env.js_host = function () {
+                    console.log("run js_host()");
                     peer = new Peer();
                     peer.on("open", id => {
+                        console.log("peer opened");
                         roomId = id;
                     });
 
+                    peer.on("error", err => {
+                        console.error(err);
+                    });
+
                     peer.on("connection", connection => {
+                        console.log("conn opened");
                         conn = connection;
-                        setupConnection();
+                        conn.on("open", () => {
+                            console.log("conn opened");
+                            setupConnection();
+                        });
                     });
                 };
 
                 importObject.env.js_guest = function() {
+                    console.log("run js_guest()");
                     roomId = window.location.hash.substring(1);
                     peer = new Peer();
                     peer.on("open", () => {
+                        console.log("peer opened");
                         conn = peer.connect(roomId);
                         conn.on("open", () => {
+                            console.log("conn opened");
                             setupConnection();
                         });
+                    });
+
+                    peer.on("error", err => {
+                        console.error(err);
                     });
                 };
 
