@@ -43,6 +43,12 @@
 
         miniquad_add_plugin({
             register_plugin: function (importObject) {
+                importObject.env.js_println = function(ptr, len) {
+                    const bytes = new Uint8Array(wasm_memory.buffer, ptr, len);
+                    let text = new TextDecoder().decode(bytes);
+                    console.log(text);
+                }
+
                 importObject.env.js_host = function () {
                     console.log("run js_host()");
                     peer = new Peer();
